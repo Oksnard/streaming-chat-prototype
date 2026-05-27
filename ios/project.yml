@@ -1,0 +1,30 @@
+name: StreamingChatApp
+options:
+  minimumXcodeGenVersion: 2.38.0
+packages:
+  SocketIO:
+    url: https://github.com/socketio/socket.io-client-swift
+    from: 16.1.1
+settings:
+  base:
+    SWIFT_VERSION: 5.10
+targets:
+  StreamingChatApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: StreamingChatApp/Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.streamingchat
+    dependencies:
+      - package: SocketIO
+    info:
+      path: StreamingChatApp/Info.plist
+      properties:
+        CFBundleDisplayName: StreamingChat
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
